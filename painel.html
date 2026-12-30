@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#114D3A">
+<meta name="apple-mobile-web-app-title" content="Painel ICAMA">
+<title>Painel ICAMA</title>
+<link rel="icon" type="image/png" sizes="512x512" href="icone-painel.png"><link rel="apple-touch-icon" href="icone-painel.png">
+<link rel="preconnect" href="https://script.google.com">
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;font-family:Georgia,serif;font-size:18px;line-height:1.45;text-align:center;color:#fefdf2;background:#114D3A}
+main{max-width:360px}img{width:128px;height:128px;border-radius:28px;box-shadow:0 4px 18px #0006}h1{margin:18px 0 8px;font-size:27px;line-height:1.2}ol{margin:14px 0;padding:14px 14px 14px 36px;border-radius:12px;text-align:left;color:#171321;background:#fefdf2}li{margin:6px 0}
+a{display:flex;align-items:center;justify-content:center;min-height:58px;margin-top:16px;border-radius:10px;font-size:21px;font-weight:700;text-decoration:none;color:#171321;background:#02ca84}a:focus-visible{outline:3px solid #fefdf2;outline-offset:3px}
+</style>
+</head>
+<body><main>
+<img src="icone-painel.png" alt="">
+<h1 id="h">Abrindo...</h1>
+<div id="como" hidden><p>Falta só salvar na tela inicial:</p><ol id="l"></ol><p>Já tinha um atalho antigo? Apague o antigo.</p></div>
+<p id="nao" hidden>Abra pelo link que o ICAMA mandou para você.</p>
+<a id="ir" hidden>Abrir agora</a>
+</main>
+<script>
+// Endereço do sistema do ICAMA (Apps Script). Se um dia mudar, troque só esta linha.
+var SISTEMA='https://script.google.com/macros/s/AKfycbwwFY1TR3FNJRb96M0oaTP8YYiy2kWsLaJZULCJpjxhYCid8JAhrLgfezlDHus9Ob7v/exec';
+var $=function(i){return document.getElementById(i)},m=/^#(a?)-?([0-9a-f]{32})$/i.exec(location.hash),cod=m?m[2]:'',direto=!!(m&&m[1]);
+function guarda(v){try{if(v)localStorage.setItem('atalho_painel',v);else return localStorage.getItem('atalho_painel')||''}catch(e){}return ''}
+if(cod)guarda(cod);else{cod=guarda();direto=!!cod}
+if(cod){var u=SISTEMA+'?painel='+cod;$('ir').href=u;$('ir').hidden=false;
+  if(direto)location.replace(u);
+  else{history.replaceState(null,'','#a-'+cod);$('h').textContent='Painel ICAMA';$('como').hidden=false;
+    (/iPhone|iPad/.test(navigator.userAgent)?['Toque em <b>Compartilhar</b> (o quadrado com a seta)','Toque em <b>Adicionar à Tela de Início</b>','Toque em <b>Adicionar</b>']:['Toque nos <b>três pontinhos</b> do navegador','Toque em <b>Adicionar à tela inicial</b>','Confirme em <b>Adicionar</b> ou <b>Criar atalho</b>']).forEach(function(t){var i=document.createElement('li');i.innerHTML=t;$('l').appendChild(i)})}
+}else{$('h').textContent='Painel ICAMA';$('nao').hidden=false}
+// Voltou da página do sistema: mostra o botão, não fica preso em "Abrindo"
+window.addEventListener('pageshow',function(e){if(e.persisted&&cod){$('h').textContent='Painel ICAMA'}});
+</script>
+</body>
+</html>
