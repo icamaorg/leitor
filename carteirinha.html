@@ -26,7 +26,7 @@ a{display:flex;align-items:center;justify-content:center;min-height:58px;margin-
 </main>
 <script>
 // Endereço do sistema do ICAMA (Apps Script). Se um dia mudar, troque só esta linha.
-var SISTEMA='https://script.google.com/macros/s/AKfycbwwFY1TR3FNJRb96M0oaTP8YYiy2kWsLaJZULCJpjxhYCid8JAhrLgfezlDHus9Ob7v/exec';
+var SISTEMA='https://script.google.com/a/~/macros/s/AKfycbwwFY1TR3FNJRb96M0oaTP8YYiy2kWsLaJZULCJpjxhYCid8JAhrLgfezlDHus9Ob7v/exec';
 var $=function(i){return document.getElementById(i)},m=/^#(a?)-?(\d{4}[A-Z])$/i.exec(location.hash),cod=m?m[2]:'',direto=!!(m&&m[1]);
 function guarda(v){try{if(v)localStorage.setItem('atalho_carteirinha',v);else return localStorage.getItem('atalho_carteirinha')||''}catch(e){}return ''}
 if(cod)guarda(cod);else{cod=guarda();direto=!!cod}
